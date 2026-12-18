@@ -39,15 +39,11 @@ RSpec.describe "config/data/cfps.yml" do
       expect(cfp.tracks.keys).to eq(["general"])
     end
 
-    it "is open on the last day, December 22, 2026, São Paulo time" do
-      travel_to Time.find_zone!("America/Sao_Paulo").parse("2026-12-22 23:59:59")
-      expect(cfp).not_to be_future
-      expect(cfp).not_to be_closed
-    end
-
-    it "is open right now (November 2026)" do
-      travel_to Time.find_zone!("America/Sao_Paulo").parse("2026-11-09 09:00")
-      expect(cfp).not_to be_closed
+    it "is cancelled, so it is closed before the deadline" do
+      travel_to Time.find_zone!("America/Sao_Paulo").parse("2026-12-18 12:00")
+      expect(cfp).to be_cancelled
+      expect(cfp).to be_closed
+      expect(CFPSerializer.new(cfp).serializable_hash).to include("is_cancelled" => true, "is_closed" => true)
     end
 
     it "is closed once December 22, 2026 ends, São Paulo time" do

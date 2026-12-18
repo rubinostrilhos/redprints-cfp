@@ -158,4 +158,33 @@ describe "Proposals" do
       expect(page).not_to have_text(/Submit Your First Proposal/i)
     end
   end
+
+  context "when the CFP is cancelled" do
+    before do
+      allow_any_instance_of(CFP).to receive(:cancelled?).and_return(true)
+    end
+
+    specify "home shows the notice and user cannot submit a proposal" do
+      home_page.load
+
+      expect(page).to have_selector(:test_id, "cancellation-notice")
+      expect(page).to have_text("O Tropical on Rails 2027 foi cancelado.")
+      expect(page).not_to have_selector(:test_id, "quick-summary")
+
+      home_page.nav.within do
+        expect(page).not_to have_text(/Submit proposal/i)
+      end
+
+      visit "/proposals/new"
+
+      expect(proposal_form_page).not_to be_displayed
+      expect(home_page).to be_displayed
+
+      home_page.actions.within do
+        click_on "My Proposals"
+      end
+
+      expect(proposals_page).to be_displayed
+    end
+  end
 end
