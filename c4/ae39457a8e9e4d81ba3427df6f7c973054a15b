@@ -1,0 +1,19 @@
+app/frontend/pages/home/index.tsx
+  s_bcfa2807e2b944::t_31bdd76185749c 199-200
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c4ae39457a8e9e4d81ba3427df6f7c973054a15b",
+  "prompts": {},
+  "sessions": {
+    "s_bcfa2807e2b944": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f242b5cd-983a-4c9a-aac8-ab845c69b65f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Cirdes <cirdes@linkana.com>"
+    }
+  }
+}
