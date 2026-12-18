@@ -1,0 +1,36 @@
+app/frontend/serializers/CFP.ts
+  s_bcfa2807e2b944::t_e5f9a37fff5ae5 1,12
+app/serializers/cfp_serializer.rb
+  s_bcfa2807e2b944::t_d9583d42ee6676 10-14
+config/data/cfps.yml
+  s_bcfa2807e2b944::t_d9583d42ee6676 3-5
+app/frontend/pages/home/index.tsx
+  s_bcfa2807e2b944::t_2a477c71c68aa7 148
+  s_bcfa2807e2b944::t_e5f9a37fff5ae5 199-200
+  s_bcfa2807e2b944::t_7bc23531f6142f 77-142,171,193-198,201-204,277-284,423
+lib/tasks/cfp.rake
+  s_bcfa2807e2b944::t_d9583d42ee6676 1-13
+app/models/cfp.rb
+  s_bcfa2807e2b944::t_d9583d42ee6676 15-17
+spec/system/proposals_spec.rb
+  s_bcfa2807e2b944::t_a2bcec39d502ee 170,172
+  s_bcfa2807e2b944::t_ee4cc99e96c886 161-169,171,173-189
+spec/models/cfp_data_spec.rb
+  s_bcfa2807e2b944::t_5e435814906817 42-46
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4967d9652dd711123425329ebf18446ec01920bf",
+  "prompts": {},
+  "sessions": {
+    "s_bcfa2807e2b944": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "f242b5cd-983a-4c9a-aac8-ab845c69b65f",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Cirdes <cirdes@linkana.com>"
+    }
+  }
+}
