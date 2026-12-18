@@ -196,8 +196,8 @@ export default function Index({ oauth_providers }: IndexProps) {
                 The call for proposals is closed
               </h3>
               <p className="text-texto-apoio mb-8">
-                Tropical on Rails 2027 has been cancelled. You can still sign
-                in and see your proposals.
+                Tropical on Rails 2027 has been cancelled. You can still sign in
+                and see your proposals.
               </p>
             </>
           )}
