@@ -12,7 +12,9 @@ class CFP < FrozenRecord::Base
   attribute :deadline, DateTimeType
   attribute :open_at, DateTimeType
 
-  def closed? = (deadline.present? && deadline.past?) || future?
+  def closed? = cancelled? || (deadline.present? && deadline.past?) || future?
+
+  def cancelled? = self[:cancelled] == true
 
   def future? = open_at.present? && open_at.future?
 end

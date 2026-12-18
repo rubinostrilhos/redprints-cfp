@@ -1,5 +1,8 @@
 - id: primary-2027
   primary: true
+  # Tropical on Rails 2027 was cancelled on December 18, 2026: the CFP is
+  # closed for good and the home shows the cancellation notice.
+  cancelled: true
   tracks:
     general: General
   open_at: null

@@ -7,6 +7,11 @@ class CFPSerializer < ApplicationSerializer
   end
   typelize is_closed: "boolean"
 
+  attribute :is_cancelled do
+    it.cancelled?
+  end
+  typelize is_cancelled: "boolean"
+
   attribute :is_future do
     it.future?
   end

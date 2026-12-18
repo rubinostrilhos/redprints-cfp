@@ -74,11 +74,78 @@ function SectionHeader({ label, title }: { label: string; title: ReactNode }) {
   );
 }
 
+function HeroPitch() {
+  return (
+    <>
+      <p className="text-texto-apoio mb-10 max-w-2xl">
+        <a
+          href="https://tropicalonrails.com"
+          target="_blank"
+          className="text-marca-azul underline"
+          rel="noreferrer"
+        >
+          Tropical on Rails
+        </a>{" "}
+        returns for its 8th edition, welcoming 700 Rails enthusiasts for two
+        days of learning, energy, and celebration. Your talk could inspire
+        hundreds of developers building products across Latin America and
+        beyond.
+      </p>
+      <dl className="flex flex-wrap gap-x-12 gap-y-6">
+        <div>
+          <dt className="rotulo mb-2">When</dt>
+          <dd className="text-2xl font-semibold tracking-[-0.01em]">
+            March 18-19, 2027
+          </dd>
+        </div>
+        <div>
+          <dt className="rotulo mb-2">Where</dt>
+          <dd className="text-2xl font-semibold tracking-[-0.01em]">
+            São Paulo, Brazil
+          </dd>
+        </div>
+        <div>
+          <dt className="rotulo mb-2">Attendees</dt>
+          <dd className="text-2xl font-semibold tracking-[-0.01em]">700+</dd>
+        </div>
+      </dl>
+    </>
+  );
+}
+
+function CancellationNotice() {
+  return (
+    <div data-test-id="cancellation-notice" className="max-w-3xl space-y-6">
+      <div lang="pt-BR">
+        <p className="mb-3 text-2xl font-semibold tracking-[-0.01em]">
+          O Tropical on Rails 2027 foi cancelado.
+        </p>
+        <p className="text-texto-apoio">
+          Encerramos o call for proposals e não vamos avaliar as propostas.
+          Obrigado a todo mundo que dedicou tempo para escrever uma palestra.
+          Quem enviou proposta vai receber um e-mail nosso.
+        </p>
+      </div>
+      <div lang="en">
+        <p className="mb-3 text-2xl font-semibold tracking-[-0.01em]">
+          Tropical on Rails 2027 has been cancelled.
+        </p>
+        <p className="text-texto-apoio">
+          The call for proposals is closed and we will not review the
+          submissions. Thank you to everyone who took the time to write a talk.
+          If you submitted a proposal, you will get an email from us.
+        </p>
+      </div>
+    </div>
+  );
+}
+
 export default function Index({ oauth_providers }: IndexProps) {
   const { user, primary_cfp } = usePage().props;
 
   const cfp_closed = primary_cfp?.is_closed ?? true;
   const cfp_future = primary_cfp?.is_future ?? false;
+  const cfp_cancelled = primary_cfp?.is_cancelled ?? false;
 
   return (
     <Layout currentUser={user}>
@@ -101,40 +168,7 @@ export default function Index({ oauth_providers }: IndexProps) {
             <br />
             proposals
           </h1>
-          <p className="text-texto-apoio mb-10 max-w-2xl">
-            <a
-              href="https://tropicalonrails.com"
-              target="_blank"
-              className="text-marca-azul underline"
-              rel="noreferrer"
-            >
-              Tropical on Rails
-            </a>{" "}
-            returns for its 8th edition, welcoming 700 Rails enthusiasts for two
-            days of learning, energy, and celebration. Your talk could inspire
-            hundreds of developers building products across Latin America and
-            beyond.
-          </p>
-          <dl className="flex flex-wrap gap-x-12 gap-y-6">
-            <div>
-              <dt className="rotulo mb-2">When</dt>
-              <dd className="text-2xl font-semibold tracking-[-0.01em]">
-                March 18-19, 2027
-              </dd>
-            </div>
-            <div>
-              <dt className="rotulo mb-2">Where</dt>
-              <dd className="text-2xl font-semibold tracking-[-0.01em]">
-                São Paulo, Brazil
-              </dd>
-            </div>
-            <div>
-              <dt className="rotulo mb-2">Attendees</dt>
-              <dd className="text-2xl font-semibold tracking-[-0.01em]">
-                700+
-              </dd>
-            </div>
-          </dl>
+          {cfp_cancelled ? <CancellationNotice /> : <HeroPitch />}
         </div>
         <div
           aria-hidden="true"
@@ -156,7 +190,18 @@ export default function Index({ oauth_providers }: IndexProps) {
               The call for proposals is not open yet
             </h3>
           )}
-          {cfp_closed && !cfp_future && (
+          {cfp_cancelled && (
+            <>
+              <h3 className="text-texto mb-4 text-lg font-semibold">
+                The call for proposals is closed
+              </h3>
+              <p className="text-texto-apoio mb-8">
+                Tropical on Rails 2027 has been cancelled. You can still sign
+                in and see your proposals.
+              </p>
+            </>
+          )}
+          {cfp_closed && !cfp_future && !cfp_cancelled && (
             <>
               <h3 className="text-texto mb-4 text-lg font-semibold">
                 The call for proposals is now closed
@@ -229,6 +274,14 @@ export default function Index({ oauth_providers }: IndexProps) {
         </div>
       </section>
 
+      {!cfp_cancelled && <CfpDetails />}
+    </Layout>
+  );
+}
+
+function CfpDetails() {
+  return (
+    <>
       <section data-test-id="quick-summary" className="mb-16">
         <SectionHeader label="CFP 2027" title="Quick summary" />
         <dl className="border-tinta-500 grid grid-cols-1 border-t border-l sm:grid-cols-2 lg:grid-cols-3">
@@ -367,6 +420,6 @@ export default function Index({ oauth_providers }: IndexProps) {
           ))}
         </div>
       </section>
-    </Layout>
+    </>
   );
 }
